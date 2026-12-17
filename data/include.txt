@@ -1,0 +1,1 @@
+# Logins of Indonesian developers whose GitHub profile has no location. One per line.
