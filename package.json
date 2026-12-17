@@ -1,0 +1,16 @@
+{
+  "name": "indonesia-trending",
+  "version": "1.0.0",
+  "description": "Trending GitHub repositories and developers from Indonesia, rebuilt daily as a static site with a JSON API and RSS feeds.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Rico Tri Wahyu",
+  "repository": "github:ricotriwahyu/indonesia-trending",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:fixture": "node scripts/build.mjs --from test/fixtures/collected.json --history test/fixtures/history.json --now 2026-12-17T01:00:00Z",
+    "test": "node --test test/"
+  }
+}
