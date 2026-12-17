@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trending Indonesia: repositori dan developer yang lagi naik</title>
+    <meta name="description" content="Repositori open source dan developer Indonesia yang paling banyak dapat bintang di GitHub hari ini, minggu ini, dan bulan ini." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="alternate" type="application/rss+xml" title="Trending Indonesia (harian)" href="feed/daily.xml" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="./">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="16" rx="3" fill="var(--red)"/><rect y="16" width="32" height="16" rx="3" fill="var(--paper-2)"/><path d="M6 23l6-6 5 4 9-10" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Trending <b>Indonesia</b></span>
+        </a>
+        <div class="tools">
+          <button id="lang" class="chip" type="button" aria-label="Ganti bahasa">EN</button>
+          <button id="theme" class="chip" type="button" aria-label="Ganti tema">◐</button>
+        </div>
+      </div>
+      <div class="wrap hero">
+        <h1 data-i18n="title">Lagi naik di open source Indonesia</h1>
+        <p data-i18n="subtitle">Repositori dan developer Indonesia yang paling banyak dapat bintang di GitHub. Diperbarui tiap pagi.</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="controls" aria-label="Filter">
+        <div class="tabs" role="tablist">
+          <button role="tab" data-tab="repos" data-i18n="repos">Repositori</button>
+          <button role="tab" data-tab="developers" data-i18n="developers">Developer</button>
+        </div>
+        <div class="segment" role="group" aria-label="Periode">
+          <button data-since="daily" data-i18n="daily">Hari ini</button>
+          <button data-since="weekly" data-i18n="weekly">Minggu ini</button>
+          <button data-since="monthly" data-i18n="monthly">Bulan ini</button>
+        </div>
+        <div class="filters">
+          <label><span class="sr" data-i18n="language">Bahasa</span><select id="language"></select></label>
+          <label><span class="sr" data-i18n="city">Kota</span><select id="city"></select></label>
+          <label class="search"><span class="sr" data-i18n="search">Cari</span><input id="q" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Cari nama, deskripsi…" /></label>
+        </div>
+      </nav>
+
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <ol id="list" class="list"></ol>
+      <p id="empty" class="empty" hidden data-i18n="empty">Belum ada yang cocok dengan filter ini.</p>
+    </main>
+
+    <footer class="wrap foot">
+      <p id="updated"></p>
+      <p>
+        <a href="feed/daily.xml">RSS</a> ·
+        <a href="api/meta.json">JSON API</a> ·
+        <a href="https://github.com/ricotriwahyu/indonesia-trending#how-it-works" data-i18n="how">Cara kerja</a> ·
+        <a href="https://github.com/ricotriwahyu/indonesia-trending/issues/new?template=opt-out.yml" data-i18n="optout">Minta dihapus</a> ·
+        <a href="https://github.com/ricotriwahyu/indonesia-trending/issues/new?template=include.yml" data-i18n="include">Daftarkan akunmu</a>
+      </p>
+      <p class="fine" data-i18n="disclaimer">Tidak berafiliasi dengan GitHub. Data dari GitHub API publik; hanya akun yang lokasinya di Indonesia.</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
