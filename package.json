@@ -11,6 +11,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:fixture": "node scripts/build.mjs --from test/fixtures/collected.json --history test/fixtures/history.json --now 2026-12-17T01:00:00Z",
-    "test": "node --test test/"
+    "test": "node --test"
   }
 }
