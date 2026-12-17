@@ -1,0 +1,63 @@
+name: Build and deploy
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # 08:00 WIB
+  workflow_dispatch:
+    inputs:
+      max-accounts:
+        description: Maximum accounts to search
+        default: '8000'
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/**', 'web/**', 'data/**', '.github/workflows/deploy.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://ricotriwahyu.github.io/indonesia-trending/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Download yesterday's star history from the live site
+        run: curl -fsSL "${SITE_URL}api/history.json" -o previous-history.json || echo 'No previous history, starting fresh'
+      - name: Collect data and build the site
+        env:
+          # An optional fine-grained token (no permissions needed) raises the API budget so history fills in faster.
+          GITHUB_TOKEN: ${{ secrets.TRENDING_TOKEN || github.token }}
+          SEED_BUDGET: ${{ secrets.TRENDING_TOKEN && '3500' || '700' }}
+        run: node scripts/build.mjs --history previous-history.json --max-accounts "${{ inputs.max-accounts || '8000' }}"
+      - name: Keep a copy of the history
+        uses: actions/upload-artifact@v7
+        with:
+          name: history
+          path: site/api/history.json
+          retention-days: 14
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

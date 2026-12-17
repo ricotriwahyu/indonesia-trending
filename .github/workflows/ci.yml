@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Unit and pipeline tests
+        run: npm test
+      - name: Build the site from the fixture
+        run: npm run build:fixture
+      - name: Check the built site
+        run: |
+          test -f site/index.html
+          node -e "for (const p of ['daily','weekly','monthly']) { const d = require('./site/api/repos/' + p + '.json'); if (!d.items.length) throw new Error(p + ' is empty'); }"
+          grep -q '<rss version="2.0"' site/feed/daily.xml

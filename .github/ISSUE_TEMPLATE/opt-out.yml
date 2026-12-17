@@ -1,0 +1,17 @@
+name: Remove me from the list
+description: Ask for your account (or organization) to be excluded from Trending Indonesia.
+title: "Opt out: "
+labels: [opt-out]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this issue from the account you want removed, or from an owner of the organization.
+        Your login is added to `data/optout.txt` and disappears from the site at the next daily build.
+  - type: input
+    id: login
+    attributes:
+      label: GitHub login to remove
+      placeholder: your-login
+    validations:
+      required: true

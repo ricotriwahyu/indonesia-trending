@@ -1,0 +1,24 @@
+name: Add my account
+description: You live in Indonesia but your GitHub profile has no location? Ask to be included.
+title: "Include: "
+labels: [include]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The easiest way is to set your city or "Indonesia" as the location on your GitHub profile.
+        If you prefer not to, open this issue from your own account and your login is added to `data/include.txt`.
+  - type: input
+    id: login
+    attributes:
+      label: GitHub login to include
+      placeholder: your-login
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am this account (or an owner of this organization) and I am based in Indonesia.
+          required: true
