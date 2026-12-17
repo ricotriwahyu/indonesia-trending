@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "dates": ["2026-12-10", "2026-12-16"],
+  "stars": {
+    "budi-dev/kopi-cli": [100, 140],
+    "nina-contoh/angkot-map": [null, 20],
+    "someone/removed-repo": [5, 6]
+  }
+}

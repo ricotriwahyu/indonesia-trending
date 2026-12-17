@@ -1,0 +1,17 @@
+{
+  "owners": [
+    { "login": "budi-dev", "name": "Budi Contoh", "avatarUrl": "https://avatars.githubusercontent.com/u/1?v=4", "city": "Jakarta", "type": "User", "followers": 120 },
+    { "login": "sari-lab", "name": "Sari Lab", "avatarUrl": "https://avatars.githubusercontent.com/u/2?v=4", "city": "Bandung", "type": "Organization", "followers": null },
+    { "login": "nina-contoh", "name": null, "avatarUrl": "https://avatars.githubusercontent.com/u/3?v=4", "city": "Surabaya", "type": "User", "followers": 45 }
+  ],
+  "repos": [
+    { "nameWithOwner": "budi-dev/kopi-cli", "owner": "budi-dev", "description": "CLI pesan kopi <fast> & \"simple\"", "language": "Go", "languageColor": "#00ADD8", "stars": 150, "forks": 12, "url": "https://github.com/budi-dev/kopi-cli", "pushedAt": "2026-12-16T10:00:00Z", "createdAt": "2025-01-01T00:00:00Z" },
+    { "nameWithOwner": "budi-dev/old-lib", "owner": "budi-dev", "description": null, "language": "JavaScript", "languageColor": "#f1e05a", "stars": 300, "forks": 40, "url": "https://github.com/budi-dev/old-lib", "pushedAt": "2026-12-01T00:00:00Z", "createdAt": "2020-01-01T00:00:00Z" },
+    { "nameWithOwner": "sari-lab/batik-ui", "owner": "sari-lab", "description": "Komponen UI bermotif batik", "language": "TypeScript", "languageColor": "#3178c6", "stars": 80, "forks": 6, "url": "https://github.com/sari-lab/batik-ui", "pushedAt": "2026-12-15T00:00:00Z", "createdAt": "2026-11-01T00:00:00Z" },
+    { "nameWithOwner": "nina-contoh/angkot-map", "owner": "nina-contoh", "description": "Peta rute angkot", "language": "TypeScript", "languageColor": "#3178c6", "stars": 25, "forks": 2, "url": "https://github.com/nina-contoh/angkot-map", "pushedAt": "2026-12-16T00:00:00Z", "createdAt": "2026-10-01T00:00:00Z" }
+  ],
+  "seeds": {
+    "sari-lab/batik-ui": { "2026-11-17": 10, "2026-12-10": 40, "2026-12-16": 70, "2026-12-17": 80 }
+  },
+  "stats": { "searched": 3, "seeded": 1, "waitingForHistory": 0, "minutes": 0.1 }
+}
